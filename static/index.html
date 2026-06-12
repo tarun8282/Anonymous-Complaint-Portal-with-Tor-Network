@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    <title>Anonymous Complaint Box | Private Reporting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/portal-theme.css">
+</head>
+<body>
+    <div class="portal-wrap portal-wrap--narrow">
+        <nav class="wayfind" aria-label="Location">
+            <span>Confidential reporting</span>
+            <span class="wayfind__sep" aria-hidden="true">/</span>
+            <span class="wayfind__current">Reporter portal</span>
+        </nav>
+
+        <header class="top-bar">
+            <div class="brand-cluster">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Anonymous Complaint Box</h1>
+                    <p class="tagline">A safe space to report concerns. Your identity remains private from start to finish.</p>
+                </div>
+            </div>
+            <div class="status-pill" role="status">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                Private secure session
+            </div>
+        </header>
+
+        <section class="page-intro" aria-labelledby="portal-heading">
+            <h2 id="portal-heading">Share your concern with confidence</h2>
+            <p>You can report without creating an account. Complete one quick check to get your token and use it to return later.</p>
+            <div class="privacy-strip" role="note">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Private by design
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Token based access
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    Processed with care
+                </span>
+            </div>
+        </section>
+
+        <div class="steps-grid steps-grid--split">
+            <div class="card">
+                <div class="card__header">
+                    <div class="card__icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="card__title">Step 1: Verification</h3>
+                        <p class="card__subtitle">Answer the question below so we can confirm you are human. Then you will receive your token.</p>
+                    </div>
+                </div>
+                <div id="captchaQuestion" aria-live="polite">Loading verification…</div>
+                <div class="field">
+                    <label class="field-label" for="captchaAnswer">Your answer</label>
+                    <input class="input-control" type="number" id="captchaAnswer" inputmode="numeric" placeholder="Enter the result" autocomplete="off">
+                </div>
+                <button type="button" class="btn btn--primary" id="btn-gen">Get my token</button>
+                <div id="tokenOutput" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+                <div class="card__header">
+                    <div class="card__icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="card__title">Step 2: Open your session</h3>
+                        <p class="card__subtitle">Paste your token and click Unlock Reporting to continue.</p>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="tokenInput">Access token</label>
+                    <input class="input-control" type="text" id="tokenInput" placeholder="Paste your token here" autocomplete="off" spellcheck="false">
+                </div>
+                <button type="button" class="btn btn--primary" id="btn-login">Unlock reporting</button>
+            </div>
+        </div>
+
+        <div id="dashboard" class="hidden">
+            <div class="report-shell mt-lg">
+                <div class="card">
+                    <div class="report-shell__ribbon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Confidential · Anonymous intake
+                    </div>
+                    <div class="card__header">
+                        <div class="card__icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="card__title">Step 3: File your report</h3>
+                            <p class="card__subtitle">Tell us what happened in clear language. Add date and place details if they help.</p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="title">Report title</label>
+                        <input class="input-control" type="text" id="title" placeholder="Brief summary" maxlength="500" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="description">Detailed description</label>
+                        <textarea class="input-control" id="description" rows="6" placeholder="Describe the situation..." autocomplete="off"></textarea>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="field-label" for="attachment">Evidence or attachments</label>
+                        <input class="input-control" type="file" id="attachment" accept="*/*" multiple style="padding-top: 10px;">
+                        <p class="card__subtitle form-note">Optional. You can upload multiple files. Each file can be up to 15 MB and total can be up to 75 MB.</p>
+                    </div>
+
+                    <button type="button" class="btn btn--primary" id="btn-sub">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        Submit complaint
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-head">
+                <h3>Your submissions</h3>
+            </div>
+            <div class="table-card">
+                <div class="table-card__inner">
+                    <table class="data-table">
+                        <caption>Reports linked to your current token</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Report</th>
+                                <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/user_logic.js"></script>
+</body>
+</html>

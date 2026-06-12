@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    <title>Admin Console | Secure Complaint Inbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/portal-theme.css">
+</head>
+<body>
+    <div class="portal-wrap">
+        <nav class="wayfind" aria-label="Location">
+            <span>Administration</span>
+            <span class="wayfind__sep" aria-hidden="true">/</span>
+            <span class="wayfind__current">Case inbox</span>
+        </nav>
+
+        <header class="top-bar">
+            <div class="brand-cluster">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Secure Complaint Box</h1>
+                    <p class="tagline">Internal console for authorized reviewers. Use only on trusted equipment and networks.</p>
+                </div>
+            </div>
+            <div class="status-pill" id="connection-status" role="status">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                System operational
+            </div>
+        </header>
+
+        <section class="page-intro" aria-labelledby="admin-heading">
+            <h2 id="admin-heading">Inbox access</h2>
+            <p>Authenticate with your organization’s admin credential to load queued reports. Processing of complaints must follow applicable confidentiality, employment, and data-protection requirements.</p>
+            <div class="privacy-strip" role="note">
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Authenticated access
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Need-to-know handling
+                </span>
+                <span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                    Reporter identity protected
+                </span>
+            </div>
+        </section>
+
+        <div class="card auth-card">
+            <div class="card__header">
+                <div class="card__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="card__title">Administrator sign-in</h3>
+                    <p class="card__subtitle">Enter the admin token issued to your role. Never store or transmit this value through unsecured channels.</p>
+                </div>
+            </div>
+            <div class="field">
+                <label class="field-label" for="admT">Admin access token</label>
+                <input class="input-control" type="password" id="admT" name="admT" autocomplete="off" placeholder="Paste or type your token" spellcheck="false">
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-load">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Load inbox
+            </button>
+        </div>
+
+        <div class="section-head">
+            <h3>Submitted reports</h3>
+        </div>
+        <div id="list" aria-live="polite" aria-busy="false"></div>
+    </div>
+    <script src="/static/admin_logic.js?v=2"></script>
+</body>
+</html>
